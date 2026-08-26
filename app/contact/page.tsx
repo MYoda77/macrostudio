@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import Eyebrow from "@/components/Eyebrow";
+import ContactForm from "@/components/ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Start a project with MacroStudio.dev.",
+};
+
+const BINARY = Array(80).fill("01001101 01010011 00101110 01100100 01100101 01110110 ").join("");
+
+export default function ContactPage() {
+  return (
+    <div className="page">
+      <section className="contact-sec sec" style={{ minHeight: "72vh" }}>
+        <div className="binary" aria-hidden="true">{BINARY}</div>
+        <div className="wrap">
+          <Eyebrow>Start a project</Eyebrow>
+          <h2>Let&apos;s build something.</h2>
+          <p style={{ color: "var(--contact-muted)", maxWidth: "44ch", fontSize: "1.08rem" }}>
+            The more you can tell us about what you&apos;re making, the better the first reply. We
+            answer everything within a couple of working days.
+          </p>
+
+          <ContactForm />
+
+          <div className="contact-alt">
+            <div>
+              <b>Email</b>
+              <a href="mailto:hello@macrostudio.dev">hello@macrostudio.dev</a>
+            </div>
+            <div>
+              <b>Where</b>
+              Cardiff, UK · working worldwide
+            </div>
+            <div>
+              <b>Elsewhere</b>
+              <a href="#">GitHub</a> / <a href="#">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
