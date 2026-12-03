@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { enquiryEmail } from "@/lib/enquiry-email";
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "hello@macrostudio.dev";
 const FROM_EMAIL =
@@ -86,12 +87,14 @@ export async function POST(req: NextRequest) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const mail = enquiryEmail({ name, email, detail, receivedAt: new Date() });
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `New project enquiry — ${name}`,
-      text: `${detail}\n\n— ${name} (${email})`,
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
     });
     if (error) throw error;
   } catch (err) {
