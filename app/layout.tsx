@@ -55,12 +55,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const dark = cookies().get("theme")?.value === "dark";
+  const cookieStore = await cookies();
+  const dark = cookieStore.get("theme")?.value === "dark";
   return (
     <html
       lang="en"

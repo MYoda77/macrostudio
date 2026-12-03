@@ -84,7 +84,6 @@ export default function Nav({ initialDark }: { initialDark: boolean }) {
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // React 18 doesn't special-case the boolean `inert` DOM attribute — pass "" so it's

@@ -6,7 +6,8 @@ import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected products, tools and client builds from MacroStudio.dev.",
+  description:
+    "Selected products, tools and client builds from MacroStudio.dev.",
 };
 
 export default function WorkPage() {
@@ -17,7 +18,10 @@ export default function WorkPage() {
           <div className="sec-head">
             <Eyebrow blue>Work</Eyebrow>
             <h2>Selected projects.</h2>
-            <p>Products, tools and client builds — most designed and shipped end to end.</p>
+            <p>
+              Products, tools and client builds — most designed and shipped end
+              to end.
+            </p>
           </div>
           <WorkGrid projects={PROJECTS} />
         </div>

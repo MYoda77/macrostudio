@@ -5,7 +5,8 @@ import ContactBand from "@/components/ContactBand";
 
 export const metadata: Metadata = {
   title: "Studio",
-  description: "MacroStudio is an independent product studio in Cardiff — design and full-stack engineering under one roof.",
+  description:
+    "MacroStudio is an independent product studio in Cardiff — design and full-stack engineering under one roof.",
 };
 
 export default function StudioPage() {
@@ -21,28 +22,33 @@ export default function StudioPage() {
           <div className="studio-cols">
             <div className="reveal">
               <p>
-                MacroStudio is an independent product studio run out of Cardiff. The work sits
-                deliberately across two disciplines that usually live in different buildings —{" "}
+                MacroStudio is an independent product studio run out of Cardiff.
+                The work sits deliberately across two disciplines that usually
+                live in different buildings —{" "}
                 <strong>interface &amp; brand design</strong> and{" "}
                 <strong>full-stack engineering</strong>.
               </p>
               <p>
-                That combination came the long way round. Years of running warehouse and
-                manufacturing operations — at the kind of places where a broken process costs real
-                money — turned into a way of thinking about software:{" "}
+                That combination came the long way round. Years of running
+                warehouse and manufacturing operations — at the kind of places
+                where a broken process costs real money — turned into a way of
+                thinking about software:{" "}
                 <strong>systems first, then the surface</strong>.
               </p>
             </div>
             <div className="reveal">
               <p>
-                In practice it means one person can hold the whole picture: the design token that
-                keeps a fintech dashboard calm, and the Postgres schema underneath it, are decided
-                together rather than negotiated across a handoff.
+                In practice it means one person can hold the whole picture: the
+                design token that keeps a fintech dashboard calm, and the
+                Postgres schema underneath it, are decided together rather than
+                negotiated across a handoff.
               </p>
               <p>
-                Recent builds lean privacy-first and self-hostable — from a collaborative document
-                editor you can run yourself, to a Making-Tax-Digital app for small businesses. If it
-                needs designing <em>and</em> building, it&apos;s the right kind of project.
+                Recent builds lean privacy-first and self-hostable — from a
+                collaborative document editor you can run yourself, to a
+                Making-Tax-Digital app for small businesses. If it needs
+                designing <em>and</em> building, it&apos;s the right kind of
+                project.
               </p>
             </div>
           </div>
