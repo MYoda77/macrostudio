@@ -16,6 +16,8 @@ export type Project = {
   link?: { label: string; href: string };
   /** A line of small print beside the link. */
   note?: string;
+  /** A short recording of the thing at work, drawn beside the highlights. Nothing of it is fetched until it is played. */
+  clip?: { src: string; poster: string; label: string; caption: string };
 };
 
 // EDIT: project copy is reconstructed from earlier work — check names, years, specifics.
@@ -38,12 +40,20 @@ export const PROJECTS: Project[] = [
     highlights: [
       "A wall of stacks, worst first, with build logs that follow a running build line by line",
       "Push alerts within seconds of a failed build, through a relay that never holds a Vercel token",
-      "Redeploy, roll back and SQL behind one confirm sheet, with self-hosted Supabase beside Supabase Cloud",
+      "Redeploy, roll back and SQL behind one confirm sheet and a fingerprint",
+      "Self-hosted Supabase beside Supabase Cloud, on the same screens",
       "A home-screen widget in Kotlin, kept fresh by a background job the user turns on",
     ],
     featured: true,
     link: { label: "Get the Android beta", href: "https://deploygoat.dev/beta" },
     note: "DeployGoat is an independent app. It is not affiliated with Vercel or Supabase.",
+    clip: {
+      src: "/work/deploygoat.mp4",
+      poster: "/work/deploygoat-poster.jpg",
+      label:
+        "A screen recording of DeployGoat: the list of stacks with a failed build at the top, that build's log at its first error, and the sheet that confirms a redeploy.",
+      caption: "28 seconds, on the app's example account. No sound.",
+    },
   },
   {
     slug: "taxflow-mtd",
