@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/projects";
 import { POSTS } from "@/lib/posts";
 
-const BASE_URL = "https://macrostudio.dev";
+const BASE_URL = "https://www.macrostudio.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [

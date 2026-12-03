@@ -40,7 +40,7 @@ The contact form is the main job of this site — it currently can silently fail
 - [x] Skip-to-content link for keyboard users
 - [x] Focus trap + `Escape`-to-close on the mobile menu
 - [x] Custom `not-found.tsx` for the root and `/work/[slug]`
-- [x] `loading.tsx` for routes that could benefit from a suspense fallback
+- [x] ~~`loading.tsx` for routes that could benefit from a suspense fallback~~ — added, then removed (see log: it broke 404 status codes)
 - [x] Check colour contrast of the lime green accent (`--green`) against light background text uses
 
 ## Phase 4 — Growth features
@@ -80,3 +80,7 @@ The contact form is the main job of this site — it currently can silently fail
   - Removed the `runtime = "edge"` override on the icon/OG routes — Next 16 fixed the Windows-path bug that required it, and edge runtime is now deprecated anyway. They're back to being statically generated (`○`).
   - Set `turbopack.root` in `next.config.mjs` to stop Turbopack from tripping over an unrelated `package.json` at the Windows user home directory.
   - Verified with `npm run lint`, `npm run build`, and a full browser pass (`next start`) across every route, the contact/newsletter forms, and 404s — all clean. `npm audit` now reports 0 vulnerabilities.
+- 2026-12-03 — Fixes from reviewer feedback on `site-update` before merge:
+  - **Removed `app/loading.tsx`.** It wrapped every route in a Suspense boundary, which made Next commit the HTTP response with a `200` status (serving the loading shell) before an in-page `notFound()` call (e.g. `/work/<bad-slug>`) could resolve — so missing project/post pages rendered the not-found UI but answered `200` instead of `404`. Root-level unmatched routes were unaffected (resolved at the router before any rendering starts). Verified with `curl -w "%{http_code}"`: `/work/<bad-slug>` and `/blog/<bad-slug>` now correctly return `404`.
+  - **Sitemap/canonical domain mismatch.** `metadataBase`, the JSON-LD `url`, `robots.ts`'s `sitemap` field, and `sitemap.ts`'s `BASE_URL` all pointed at the apex `macrostudio.dev`, but the live site serves from `www.macrostudio.dev`. Updated all four to `https://www.macrostudio.dev`. (Email addresses like `hello@macrostudio.dev` are unaffected — mail domains don't take a `www` prefix.)
+  - **Vercel env vars — needs manual check, not code.** I can't access the Vercel dashboard from here. Before merging, confirm these are set for the `macrostudio` project's **Production** environment (see `.env.example`): `RESEND_API_KEY` (required — without it both forms return a friendly 500), `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (must be a verified Resend sender/domain), and optionally `RESEND_SEGMENT_ID` for the newsletter.

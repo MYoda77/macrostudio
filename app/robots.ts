@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://macrostudio.dev/sitemap.xml",
+    sitemap: "https://www.macrostudio.dev/sitemap.xml",
   };
 }

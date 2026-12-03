@@ -24,7 +24,7 @@ const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "MacroStudio.dev",
-  url: "https://macrostudio.dev",
+  url: "https://www.macrostudio.dev",
   description:
     "Independent design & development product studio in Cardiff, UK — one team, blank canvas to deployed build.",
   areaServed: "Worldwide",
@@ -40,7 +40,7 @@ const ORG_JSON_LD = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://macrostudio.dev"),
+  metadataBase: new URL("https://www.macrostudio.dev"),
   title: {
     default: "MacroStudio.dev — Design & Development studio",
     template: "%s · MacroStudio.dev",
