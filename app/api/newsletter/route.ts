@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
   const company = (body.company ?? "").trim(); // honeypot field
 
   if (company) {
+    console.warn("Newsletter form: the hidden field was filled — nothing was stored.");
     return NextResponse.json({ ok: true });
   }
   if (!email || !EMAIL_RE.test(email) || email.length > 320) {

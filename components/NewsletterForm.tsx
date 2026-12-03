@@ -58,11 +58,17 @@ export default function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        {/* honeypot — invisible to real users */}
+        {/* honeypot — invisible to real users, and nothing autofill or a password manager knows */}
         <input
           type="text"
+          name="hp-check-nl"
           tabIndex={-1}
           autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-protonpass-ignore="true"
+          data-form-type="other"
           aria-hidden="true"
           className="hp"
           value={company}

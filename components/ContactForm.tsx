@@ -91,13 +91,23 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* honeypot — invisible to real users, bots tend to fill every field they find */}
+      {/* honeypot — invisible to real users, bots tend to fill every field they find.
+          It must not look like anything a browser's autofill or a password manager knows:
+          labelled "Company" it was filled along with the name and the email, and a filled
+          trap drops the enquiry while the page says thanks. */}
       <div className="field hp" aria-hidden="true">
-        <label htmlFor="co">Company</label>
+        <label htmlFor="hp-check">Leave this field empty</label>
         <input
-          id="co"
+          id="hp-check"
+          name="hp-check"
+          type="text"
           tabIndex={-1}
           autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-protonpass-ignore="true"
+          data-form-type="other"
           value={f.company}
           onChange={set("company")}
         />

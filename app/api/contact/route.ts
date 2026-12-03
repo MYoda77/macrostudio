@@ -47,6 +47,8 @@ export async function POST(req: NextRequest) {
   const company = (body.company ?? "").trim(); // honeypot field — real users never fill this in
 
   if (company) {
+    // Says nothing of who or what: only that the trap was filled, so a lost enquiry can be found in the logs.
+    console.warn("Contact form: the hidden field was filled — nothing was sent.");
     return NextResponse.json({ ok: true });
   }
 
