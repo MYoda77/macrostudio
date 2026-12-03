@@ -38,7 +38,7 @@ export default function ContactPage() {
           <div className="contact-alt">
             <div>
               <b>Email</b>
-              <a href="mailto:hello@macrostudio.dev">hello@macrostudio.dev</a>
+              <a href="mailto:macrostudio.dev@pm.me">macrostudio.dev@pm.me</a>
             </div>
             <div>
               <b>Where</b>
