@@ -12,10 +12,39 @@ export type Project = {
   challenge: string;
   highlights: string[];
   featured: boolean;
+  /** Where the thing itself can be had, when it is public. Drawn under the highlights. */
+  link?: { label: string; href: string };
+  /** A line of small print beside the link. */
+  note?: string;
 };
 
 // EDIT: project copy is reconstructed from earlier work — check names, years, specifics.
 export const PROJECTS: Project[] = [
+  {
+    slug: "deploygoat",
+    name: "DeployGoat",
+    type: "Product · Dev tooling",
+    year: "2026",
+    tagline: "Every stack on one screen, worst first.",
+    role: "Design + build (solo)",
+    cover: ["#111114", "#4478A6"],
+    stack: ["React Native", "TypeScript", "Supabase", "Expo", "Kotlin"],
+    summary:
+      "An Android app for developers on Vercel and Supabase. It pairs each project with its database, alerts when a build fails, and redeploys or rolls back from the phone.",
+    overview:
+      "A failed build rarely waits until somebody is at a desk. DeployGoat puts every Vercel project and the Supabase database behind it on one phone screen, sorted by what needs attention, with the fix a fingerprint away.",
+    challenge:
+      "An app that holds the keys to production has to earn them. Its tokens stay in the phone's secure storage, nothing changes without a fingerprint, and the one server in the design is told as little as it can be.",
+    highlights: [
+      "A wall of stacks, worst first, with build logs that follow a running build line by line",
+      "Push alerts within seconds of a failed build, through a relay that never holds a Vercel token",
+      "Redeploy, roll back and SQL behind one confirm sheet, with self-hosted Supabase beside Supabase Cloud",
+      "A home-screen widget in Kotlin, kept fresh by a background job the user turns on",
+    ],
+    featured: true,
+    link: { label: "Get the Android beta", href: "https://deploygoat.dev/beta" },
+    note: "DeployGoat is an independent app. It is not affiliated with Vercel or Supabase.",
+  },
   {
     slug: "taxflow-mtd",
     name: "TaxFlow MTD",
@@ -83,7 +112,7 @@ export const PROJECTS: Project[] = [
       "One-command Docker self-hosting with CI/CD via GitHub Actions",
       "Delivered in four phases across 106 source files",
     ],
-    featured: true,
+    featured: false,
   },
   {
     slug: "mockbank",

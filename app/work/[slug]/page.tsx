@@ -76,6 +76,20 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </ul>
           </div>
 
+          {(p.link || p.note) && (
+            <div
+              className="reveal"
+              style={{ marginTop: 36, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px" }}
+            >
+              {p.link && (
+                <a className="btn-solid" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.link.label} ↗
+                </a>
+              )}
+              {p.note && <p style={{ color: "var(--muted)", fontSize: ".88rem", maxWidth: "52ch" }}>{p.note}</p>}
+            </div>
+          )}
+
           <div className="proj-nav">
             {prev && <Link href={`/work/${prev.slug}`}>← {prev.name}</Link>}
             {next && <Link href={`/work/${next.slug}`}>{next.name} →</Link>}
