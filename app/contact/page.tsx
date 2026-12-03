@@ -7,19 +7,30 @@ export const metadata: Metadata = {
   description: "Start a project with MacroStudio.dev.",
 };
 
-const BINARY = Array(80).fill("01001101 01010011 00101110 01100100 01100101 01110110 ").join("");
+const BINARY = Array(80)
+  .fill("01001101 01010011 00101110 01100100 01100101 01110110 ")
+  .join("");
 
 export default function ContactPage() {
   return (
     <div className="page">
       <section className="contact-sec sec" style={{ minHeight: "72vh" }}>
-        <div className="binary" aria-hidden="true">{BINARY}</div>
+        <div className="binary" aria-hidden="true">
+          {BINARY}
+        </div>
         <div className="wrap">
           <Eyebrow>Start a project</Eyebrow>
           <h2>Let&apos;s build something.</h2>
-          <p style={{ color: "var(--contact-muted)", maxWidth: "44ch", fontSize: "1.08rem" }}>
-            The more you can tell us about what you&apos;re making, the better the first reply. We
-            answer everything within a couple of working days.
+          <p
+            style={{
+              color: "var(--contact-muted)",
+              maxWidth: "44ch",
+              fontSize: "1.08rem",
+            }}
+          >
+            The more you can tell us about what you&apos;re making, the better
+            the first reply. We answer everything within a couple of working
+            days.
           </p>
 
           <ContactForm />
@@ -35,7 +46,21 @@ export default function ContactPage() {
             </div>
             <div>
               <b>Elsewhere</b>
-              <a href="#">GitHub</a> / <a href="#">LinkedIn</a>
+              <a
+                href="https://github.com/MYoda77"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>{" "}
+              /{" "}
+              <a
+                href="https://www.linkedin.com/in/zoltan-csete-376b92138/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
         </div>
