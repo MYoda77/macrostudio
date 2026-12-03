@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
       "One-command Docker self-hosting with CI/CD via GitHub Actions",
       "Delivered in four phases across 106 source files",
     ],
-    featured: false,
+    featured: true,
   },
   {
     slug: "mockbank",
