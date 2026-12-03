@@ -79,7 +79,7 @@ export default function HomePage() {
             <b>For</b> fintech · tools · early products
           </span>
           <span>
-            <b>Status</b> available — Q3 2026
+            <b>Status</b> available — Q1 2027
           </span>
         </div>
       </div>
@@ -105,7 +105,11 @@ export default function HomePage() {
             <Eyebrow blue>Selected work</Eyebrow>
             <h2>Things we&apos;ve designed and shipped.</h2>
           </div>
-          <div className="work-grid">
+          {/* Four featured projects sit two by two: three across would leave the fourth alone on a row. */}
+          <div
+            className="work-grid"
+            style={featured.length === 4 ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))" } : undefined}
+          >
             {featured.map((p, i) => (
               <ProjectCard key={p.slug} p={p} delay={i * 80} />
             ))}
