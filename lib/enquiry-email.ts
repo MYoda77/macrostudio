@@ -15,6 +15,8 @@ const LIME = "#c2e70e";
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 
+const TITLES = new Set(["mr", "mrs", "ms", "miss", "mx", "dr", "prof", "sir", "madam", "mister"]);
+
 const escapeHtml = (s: string) =>
   s
     .replace(/&/g, "&amp;")
@@ -42,7 +44,9 @@ const value = (html: string) =>
 
 export function enquiryEmail({ name, email, detail, receivedAt }: Enquiry) {
   const subject = `New project enquiry — ${name}`;
-  const first = name.split(/\s+/)[0] || name;
+  // The name on the reply button: the first word that is not a title, so "miss Jane Doe" gives Jane.
+  const words = name.split(/\s+/).filter(Boolean);
+  const first = words.find((w) => !TITLES.has(w.toLowerCase().replace(/\./g, ""))) ?? name;
   const received = when(receivedAt);
   const replyHref =
     "mailto:" +
@@ -67,7 +71,6 @@ export function enquiryEmail({ name, email, detail, receivedAt }: Enquiry) {
 
   const n = escapeHtml(name);
   const e = escapeHtml(email);
-  const preview = escapeHtml(detail.replace(/\s+/g, " ").slice(0, 110));
   const message = escapeHtml(detail).replace(/\r?\n/g, "<br>");
 
   const html = `<!doctype html>
@@ -80,7 +83,6 @@ export function enquiryEmail({ name, email, detail, receivedAt }: Enquiry) {
 <title>${escapeHtml(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background:${SOFT};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${SOFT};">${preview}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${SOFT};">
 <tr><td align="center" style="padding:28px 12px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${PAPER};border:2px solid ${INK};">
