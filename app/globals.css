@@ -1118,6 +1118,58 @@ button {
   color: var(--green);
 }
 
+/* contact panel: book / message toggle + Cal embed ---------------------- */
+.contact-panel {
+  margin-top: 36px;
+}
+.contact-toggle {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.ct-tab {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  background: transparent;
+  color: var(--contact-muted);
+  border: 1.4px solid #33343a;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.ct-tab .bk {
+  color: var(--contact-fg);
+}
+.ct-tab:hover {
+  color: var(--contact-fg);
+  border-color: var(--contact-fg);
+}
+.ct-tab.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #111114;
+}
+.ct-tab.on .bk {
+  color: #111114;
+}
+.cal-embed {
+  border: 1.4px solid #33343a;
+  background: var(--contact-bg);
+  height: 640px;
+  max-width: 920px;
+  overflow: hidden;
+}
+@media (max-width: 680px) {
+  .cal-embed {
+    height: 560px;
+  }
+}
+
 /* footer ---------------------------------------------------------------- */
 .foot {
   border-top: 1px solid var(--line);

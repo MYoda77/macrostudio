@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Eyebrow from "@/components/Eyebrow";
-import ContactForm from "@/components/ContactForm";
+import ContactPanel from "@/components/ContactPanel";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -28,12 +28,11 @@ export default function ContactPage() {
               fontSize: "1.08rem",
             }}
           >
-            The more you can tell us about what you&apos;re making, the better
-            the first reply. We answer everything within a couple of working
-            days.
+            Book a 20-minute intro call, or send a few details — whichever
+            suits. We answer everything within a couple of working days.
           </p>
 
-          <ContactForm />
+          <ContactPanel />
 
           <div className="contact-alt">
             <div>
