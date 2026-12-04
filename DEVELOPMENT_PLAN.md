@@ -23,7 +23,7 @@ The contact form is the main job of this site — it currently can silently fail
 - [x] Add loading / success / error UI states to the form
 - [x] Add a honeypot field + basic rate limiting on the API route to cut down spam
 - [x] Fix dead social links on the contact page
-- [ ] Set `RESEND_API_KEY` (and ideally a verified sending domain) in Vercel project env vars — see `.env.example`
+- [x] Set `RESEND_API_KEY` (and ideally a verified sending domain) in Vercel project env vars — see `.env.example` (per commit history: "Rebuild the preview with the form settings now on Vercel")
 
 ## Phase 2 — SEO & site infrastructure ✅
 
@@ -55,7 +55,7 @@ The contact form is the main job of this site — it currently can silently fail
 
 - [x] `.env.example` once the contact API introduces env vars
 - [x] Add Vercel Analytics (`@vercel/analytics`)
-- [x] Working ESLint setup (`eslint@8` + `eslint-config-next@14`, pinned to match the installed Next version — `next lint`'s auto-scaffold defaults to the latest `eslint-config-next`, which needs `eslint@9` and conflicts)
+- [x] Working ESLint setup — flat config (`eslint.config.mjs`), `eslint@9` + `eslint-config-next@16`, matching the Next.js 16 upgrade
 - [x] Basic GitHub Actions CI (`.github/workflows/ci.yml` — `npm ci` + `lint` + `build` on push/PR to `main`; no secrets needed since the Resend-backed routes are dynamic, not statically executed at build time)
 - [x] **Upgrade Next.js from 14.2.5 to 16.5.0** (+ React 19, ESLint 9 flat config) — resolves the critical `npm audit` advisory bundle. See log below for what broke and how it was fixed.
 
@@ -84,3 +84,4 @@ The contact form is the main job of this site — it currently can silently fail
   - **Removed `app/loading.tsx`.** It wrapped every route in a Suspense boundary, which made Next commit the HTTP response with a `200` status (serving the loading shell) before an in-page `notFound()` call (e.g. `/work/<bad-slug>`) could resolve — so missing project/post pages rendered the not-found UI but answered `200` instead of `404`. Root-level unmatched routes were unaffected (resolved at the router before any rendering starts). Verified with `curl -w "%{http_code}"`: `/work/<bad-slug>` and `/blog/<bad-slug>` now correctly return `404`.
   - **Sitemap/canonical domain mismatch.** `metadataBase`, the JSON-LD `url`, `robots.ts`'s `sitemap` field, and `sitemap.ts`'s `BASE_URL` all pointed at the apex `macrostudio.dev`, but the live site serves from `www.macrostudio.dev`. Updated all four to `https://www.macrostudio.dev`. (Email addresses like `hello@macrostudio.dev` are unaffected — mail domains don't take a `www` prefix.)
   - **Vercel env vars — needs manual check, not code.** I can't access the Vercel dashboard from here. Before merging, confirm these are set for the `macrostudio` project's **Production** environment (see `.env.example`): `RESEND_API_KEY` (required — without it both forms return a friendly 500), `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (must be a verified Resend sender/domain), and optionally `RESEND_SEGMENT_ID` for the newsletter.
+- 2026-12-04 — Pulled in everything merged to `main` since: DeployGoat case study, the enquiry email redesign (`lib/enquiry-email.ts` — branded HTML + plain-text email, strips titles like "Mr"/"Dr" for the reply-button first name, escapes all user input), and anti-autofill attributes on both honeypot fields (`data-1p-ignore`, `data-lpignore`, `data-bwignore`, `data-protonpass-ignore`, renamed field names) so password managers don't fill the spam trap. Re-verified `npm run lint` + `npm run build` clean, and confirmed on the live site that DeployGoat and the newsletter form are showing correctly. Only remaining open items are the two Phase 4 ones below that need your input.
