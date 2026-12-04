@@ -8,6 +8,7 @@ import BracketMark from "./BracketMark";
 const LINKS: [string, string][] = [
   ["/work", "Work"],
   ["/studio", "Studio"],
+  ["/engage", "Engage"],
   ["/contact", "Contact"],
 ];
 

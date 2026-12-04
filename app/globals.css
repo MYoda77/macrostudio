@@ -789,6 +789,47 @@ button {
   max-width: 32ch;
 }
 
+/* engagement models ------------------------------------------------------- */
+.engage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.engage-card {
+  border: 1.6px solid var(--ink);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.engage-card .tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.engage-card h3 {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+.engage-card p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  flex: 1;
+}
+.engage-card .for {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
 /* project page ---------------------------------------------------------- */
 .proj-hero {
   padding: 64px 0 40px;
@@ -1177,6 +1218,9 @@ textarea:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
   .steps {
+    grid-template-columns: 1fr;
+  }
+  .engage-grid {
     grid-template-columns: 1fr;
   }
   .step {

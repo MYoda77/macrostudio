@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/work",
     "/studio",
+    "/engage",
     "/contact",
     "/blog",
   ].map((path) => ({
