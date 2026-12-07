@@ -16,7 +16,7 @@ export default function ContactPanel() {
 
   return (
     <div className="contact-panel">
-      <div className="contact-toggle">
+      <div className="contact-toggle" role="group" aria-label="Contact method">
         <button
           className={`ct-tab ${mode === "book" ? "on" : ""}`}
           aria-pressed={mode === "book"}
