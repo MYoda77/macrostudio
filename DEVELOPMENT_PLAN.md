@@ -58,6 +58,7 @@ The contact form is the main job of this site — it currently can silently fail
 - [x] Working ESLint setup — flat config (`eslint.config.mjs`), `eslint@9` + `eslint-config-next@16`, matching the Next.js 16 upgrade
 - [x] Basic GitHub Actions CI (`.github/workflows/ci.yml` — `npm ci` + `lint` + `build` on push/PR to `main`; no secrets needed since the Resend-backed routes are dynamic, not statically executed at build time)
 - [x] **Upgrade Next.js from 14.2.5 to 16.5.0** (+ React 19, ESLint 9 flat config) — resolves the critical `npm audit` advisory bundle. See log below for what broke and how it was fixed.
+- [ ] **Move the project off OneDrive.** New location: `H:\Programming\MacroStudio.Dev`. The current path (`C:\Users\coast\OneDrive\AI projects\WebDev and AppDev\MacroStudio.dev\macrostudio`) has caused real build breakage twice — both from spaces in the OneDrive-synced folder names: `@vercel/og`'s Node font loader (`TypeError: Invalid URL`, Phase 2) and `@next/codemod`'s `execSync` call during the Next 16 upgrade (truncated the path at "AI projects"). Moving clears both root causes and gets OneDrive's background sync out of the way of `node_modules`/`.next`. After moving: re-clone or copy the folder (preserving `.git`), reinstall (`npm install`), confirm `.env.local` survived the move (it's git-ignored so a plain copy is needed, not a git operation), and re-run `npm run lint && npm run build` to confirm nothing path-dependent broke.
 
 ---
 
