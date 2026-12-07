@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Nav from "@/components/Nav";
@@ -17,6 +18,34 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono",
+  display: "swap",
+});
+// Archivo, wdth=125 ("Expanded") static instances — not downloadable as a
+// separate "Archivo Expanded" family via next/font/google, so self-hosted here.
+const archivoExpanded = localFont({
+  src: [
+    {
+      path: "../assets/fonts/archivo-expanded-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/archivo-expanded-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/archivo-expanded-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/archivo-expanded-800.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -65,7 +94,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hankenGrotesk.variable} ${jetbrainsMono.variable} ${dark ? "dark" : ""}`}
+      className={`${hankenGrotesk.variable} ${jetbrainsMono.variable} ${archivoExpanded.variable} ${dark ? "dark" : ""}`}
     >
       <body>
         <script
