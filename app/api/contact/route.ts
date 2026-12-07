@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { enquiryEmail } from "@/lib/enquiry-email";
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "hello@macrostudio.dev";
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "macrostudio.dev@pm.me";
 const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL || "MacroStudio.dev <onboarding@resend.dev>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -49,7 +49,9 @@ export async function POST(req: NextRequest) {
 
   if (company) {
     // Says nothing of who or what: only that the trap was filled, so a lost enquiry can be found in the logs.
-    console.warn("Contact form: the hidden field was filled — nothing was sent.");
+    console.warn(
+      "Contact form: the hidden field was filled — nothing was sent.",
+    );
     return NextResponse.json({ ok: true });
   }
 

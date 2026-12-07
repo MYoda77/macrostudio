@@ -9,9 +9,6 @@ export const metadata: Metadata = {
     "Three ways to work with MacroStudio — fixed-scope project, day rate, or a retainer. Quoted after a short call.",
 };
 
-// EDIT: swap for your real Cal.com booking link once you've set one up.
-const BOOKING_URL = "https://cal.com/macrostudio/intro-call";
-
 const MODELS: {
   tag: string;
   name: string;
@@ -28,13 +25,15 @@ const MODELS: {
     tag: "For work that's still taking shape",
     name: "Day rate",
     body: "No full spec yet, or the ground keeps shifting — common with a stuck project or a fast-moving build. We agree a day rate and get hands-on, billed for the days worked.",
-    bestFor: "Best for: a rough idea, a stuck project, momentum over a fixed target.",
+    bestFor:
+      "Best for: a rough idea, a stuck project, momentum over a fixed target.",
   },
   {
     tag: "For ongoing work after launch",
     name: "Retainer",
     body: "Already shipped and need a continued design-and-build partner — new features, fixes, the odd fire. A standing block of days each month, booked ahead.",
-    bestFor: "Best for: teams who've launched and don't want to re-onboard a new dev every time.",
+    bestFor:
+      "Best for: teams who've launched and don't want to re-onboard a new dev every time.",
   },
 ];
 
@@ -65,8 +64,8 @@ export default function EngagePage() {
             <Eyebrow blue>How we engage</Eyebrow>
             <h2>Three ways in, one way of working.</h2>
             <p>
-              Pick whichever fits where you are — pricing is always quoted after a short call, never guessed
-              at upfront.
+              Pick whichever fits where you are — pricing is always quoted after
+              a short call, never guessed at upfront.
             </p>
           </div>
           <div className="engage-grid">
@@ -82,7 +81,10 @@ export default function EngagePage() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 0, background: "var(--ink-soft)" }}>
+      <section
+        className="sec"
+        style={{ paddingTop: 0, background: "var(--ink-soft)" }}
+      >
         <div className="wrap">
           <div className="sec-head reveal">
             <Eyebrow>What happens next</Eyebrow>
@@ -98,11 +100,11 @@ export default function EngagePage() {
             ))}
           </div>
           <div className="cta" style={{ marginTop: 32 }}>
-            <a className="btn-solid" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link className="btn-solid" href="/contact">
               Book a call →
-            </a>
+            </Link>
             <Link className="btn-ghost" href="/contact">
-              Or send the form
+              Or send a message
             </Link>
           </div>
         </div>
