@@ -7,13 +7,13 @@ import Cal, { getCalApi } from "@calcom/embed-react";
  * Inline Cal.com booking calendar.
  *
  * The link comes from NEXT_PUBLIC_CAL_LINK (everything after cal.com/), e.g.
- * "macrostudio/intro-call". Create the event type in the Cal.com dashboard first.
+ * "macrostudiodev/30min". Create the event type in the Cal.com dashboard first.
  *
  * Defaults to the dark theme with a lime accent, so it sits naturally on the
  * always-dark contact section. Pass theme="light" to reuse it on a light surface.
  */
 
-const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK || "macrostudio/intro-call";
+const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK || "macrostudiodev/30min";
 const NAMESPACE = "intro-call";
 
 export default function BookCall({

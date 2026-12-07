@@ -57,7 +57,7 @@ The Contact page offers two first-class paths behind a toggle: **Book a call**
 (an inline [Cal.com](https://cal.com) calendar) or **Send a message** (the form).
 
 Set `NEXT_PUBLIC_CAL_LINK` in `.env` to your Cal.com link — everything after
-`cal.com/`, e.g. `macrostudio/intro-call`. Create the matching event type in the
+`cal.com/`, e.g. `macrostudiodev/30min`. Create the matching event type in the
 Cal.com dashboard first. The embed is themed to the studio brand (lime accent)
 and sits on the dark contact section; `components/BookCall.tsx` also accepts
 `theme="light"` for reuse on a light surface.
