@@ -63,7 +63,7 @@ The contact form is the main job of this site — it currently can silently fail
 ## Phase 5 — Post-launch, now that the site handles real data
 
 - [x] Privacy policy page — `/privacy`, plain-language, scoped to what this site actually does (contact form via Resend, newsletter via Resend, Cal.com booking, cookie-less Vercel Analytics, one first-party `theme` cookie). Linked from the footer and sitemap.
-- [ ] Email deliverability check — confirm a real domain is verified in Resend (not the shared `onboarding@resend.dev` sender) so contact-form replies land in the inbox, not spam.
+- [x] Email deliverability check — `macrostudio.dev` is verified in Resend (confirmed via dashboard screenshot). `CONTACT_FROM_EMAIL` was still falling back to the shared `onboarding@resend.dev` sender — switched the default/fallback to `MacroStudio.dev <hello@macrostudio.dev>` in `.env.local`, `.env.example`, and `app/api/contact/route.ts`'s fallback. **Still needs**: (1) update `CONTACT_FROM_EMAIL` in Vercel's Production env vars to match, (2) your Resend dashboard is flagging "legacy infrastructure" with a one-click **Activate Resend Forge** upgrade for better deliverability — worth doing, I can't trigger it myself (dashboard-only action).
 - [ ] Automated smoke tests (Playwright) in CI — contact form submit, 404s, nav — to replace repeated manual browser re-verification.
 - [ ] Performance pass — self-host Archivo Expanded via `next/font/local` instead of the render-blocking CSS `@import` (it isn't on `next/font/google`'s list).
 - [ ] Real content — project imagery (still colour-bar placeholders), more blog posts, a real testimonial once available. Needs your input/assets, not something to fabricate.

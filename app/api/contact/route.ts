@@ -4,7 +4,7 @@ import { enquiryEmail } from "@/lib/enquiry-email";
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "macrostudio.dev@pm.me";
 const FROM_EMAIL =
-  process.env.CONTACT_FROM_EMAIL || "MacroStudio.dev <onboarding@resend.dev>";
+  process.env.CONTACT_FROM_EMAIL || "MacroStudio.dev <hello@macrostudio.dev>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Basic in-memory rate limit — resets per server instance/cold start, enough to blunt casual spam.
