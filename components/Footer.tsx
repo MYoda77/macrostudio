@@ -10,6 +10,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} MacroStudio.dev</span>
           <span>Designed &amp; built in-house — naturally.</span>
           <Link href="/blog">Notes</Link>
+          <Link href="/privacy">Privacy</Link>
         </div>
       </div>
     </footer>

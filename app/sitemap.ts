@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/engage",
     "/contact",
     "/blog",
+    "/privacy",
   ].map((path) => ({
     url: `${BASE_URL}${path}`,
     lastModified: new Date(),
