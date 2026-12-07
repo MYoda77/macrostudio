@@ -28,7 +28,7 @@ export default function ContactPage() {
               fontSize: "1.08rem",
             }}
           >
-            Book a 20-minute intro call, or send a few details — whichever
+            Book a 30-minute intro call, or send a few details — whichever
             suits. We answer everything within a couple of working days.
           </p>
 

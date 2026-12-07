@@ -87,12 +87,6 @@ export default function Nav({ initialDark }: { initialDark: boolean }) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // React 18 doesn't special-case the boolean `inert` DOM attribute — pass "" so it's
-  // rendered as a bare boolean HTML attribute instead of a stringified "true"/"false".
-  const inertProps = !open
-    ? ({ inert: "" } as unknown as { inert?: boolean })
-    : {};
-
   return (
     <>
       <header className="nav">
@@ -140,7 +134,7 @@ export default function Nav({ initialDark }: { initialDark: boolean }) {
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        {...inertProps}
+        inert={!open}
       >
         <div className="mm-top">
           <BracketMark size={28} />
