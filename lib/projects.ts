@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     overview:
       "Renting a platform for every small app adds up, and one modest server can do the job. DeployPig is that server's control plane: push to a branch and the app is built, started, checked and put live, with a preview for every pull request and a rollback that builds nothing.",
     challenge:
-      "A platform that runs other people's code and keeps their secrets has to be trusted. So a build or an app cannot reach the platform itself, every secret is encrypted with a key that is not in the database, and a backup counts only once a restore from it has been done on purpose.",
+      "A platform that runs other people's code and keeps their secrets has to be trusted. So a build or an app cannot reach the platform's database or its API, every secret in the database is encrypted with a key kept outside it, and a backup counts only once a restore from it has been done on purpose.",
     highlights: [
       "Git push to a live container, checked before it takes any traffic, with the release before it kept for rollback",
       "A preview of every pull request at an address of its own, on a network of its own, with settings of its own",
