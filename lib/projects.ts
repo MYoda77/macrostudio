@@ -56,6 +56,31 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "deploypig",
+    name: "DeployPig",
+    type: "Product · Infrastructure",
+    year: "2026",
+    tagline: "Push to deploy, on a server you own.",
+    role: "Design + build (solo)",
+    cover: ["#111114", "#C2E70E"],
+    stack: ["TypeScript", "Node.js", "React", "PostgreSQL", "Docker", "Traefik"],
+    summary:
+      "A self-hosted platform that deploys web apps and runs their backends, behind one dashboard and one API. The deploy half runs today, on one server.",
+    overview:
+      "Renting a platform for every small app adds up, and one modest server can do the job. DeployPig is that server's control plane: push to a branch and the app is built, started, checked and put live, with a preview for every pull request and a rollback that builds nothing.",
+    challenge:
+      "A platform that runs other people's code and keeps their secrets has to be trusted. So a build or an app cannot reach the platform's database or its API, every secret in the database is encrypted with a key kept outside it, and a backup counts only once a restore from it has been done on purpose.",
+    highlights: [
+      "Git push to a live container, checked before it takes any traffic, with the release before it kept for rollback",
+      "A preview of every pull request at an address of its own, on a network of its own, with settings of its own",
+      "Sign-in by passkey only, so there is no password to steal",
+      "Hourly encrypted backups off the server, to a key the server never holds",
+      "It deploys its own console, and a copy of this site",
+    ],
+    featured: false,
+    note: "In build. The backend half comes next: a database, REST and auth for each project.",
+  },
+  {
     slug: "taxflow-mtd",
     name: "TaxFlow MTD",
     type: "Product · Fintech",

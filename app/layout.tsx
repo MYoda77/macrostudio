@@ -70,6 +70,9 @@ const ORG_JSON_LD = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.macrostudio.dev"),
+  // Each page names its own address at www.macrostudio.dev as the real one, so
+  // a copy of the site served anywhere else is not indexed in its place.
+  alternates: { canonical: "./" },
   title: {
     default: "MacroStudio.dev — Design & Development studio",
     template: "%s · MacroStudio.dev",

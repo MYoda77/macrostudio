@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { clientIp } from "@/lib/client-ip";
 import { enquiryEmail } from "@/lib/enquiry-email";
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "macrostudio.dev@pm.me";
@@ -21,8 +22,7 @@ function isRateLimited(ip: string) {
 }
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(req.headers);
   if (isRateLimited(ip)) {
     return NextResponse.json(
       { error: "Too many requests — try again later." },
