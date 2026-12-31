@@ -14,6 +14,8 @@ export type Project = {
   featured: boolean;
   /** Where the thing itself can be had, when it is public. Drawn under the highlights. */
   link?: { label: string; href: string };
+  /** A second, quieter link to a page of this site, for when the thing is not open to everyone. Drawn after the first. */
+  ask?: { label: string; href: string };
   /** A line of small print beside the link. */
   note?: string;
   /** A short recording of the thing at work, drawn beside the highlights. Nothing of it is fetched until it is played. */
@@ -218,7 +220,8 @@ export const PROJECTS: Project[] = [
     ],
     featured: false,
     link: { label: "Open Tempo Workforce", href: "https://tempo.macrostudio.dev" },
-    note: "A web app that installs from the browser: choose Install, or on an iPhone Share, then Add to Home Screen. In testing ahead of launch.",
+    ask: { label: "Ask for an invitation", href: "/contact" },
+    note: "In testing ahead of launch, so a new site needs an invitation code. A web app that installs from the browser: choose Install, or on an iPhone Share, then Add to Home Screen.",
   },
 ];
 
