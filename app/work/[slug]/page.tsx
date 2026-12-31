@@ -31,7 +31,7 @@ export default async function ProjectPage({
   const { prev, next } = getAdjacent(slug);
 
   // Where the thing itself can be had. Beside a clip it sits under the highlights, in their column.
-  const out = (p.link || p.note) && (
+  const out = (p.link || p.ask || p.note) && (
     <div
       className="reveal"
       style={{ marginTop: 36, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px" }}
@@ -40,6 +40,11 @@ export default async function ProjectPage({
         <a className="btn-solid" href={p.link.href} target="_blank" rel="noopener noreferrer">
           {p.link.label} ↗
         </a>
+      )}
+      {p.ask && (
+        <Link className="btn-ghost" href={p.ask.href}>
+          {p.ask.label} →
+        </Link>
       )}
       {p.note && <p style={{ color: "var(--muted)", fontSize: ".88rem", maxWidth: "52ch" }}>{p.note}</p>}
     </div>

@@ -14,6 +14,8 @@ export type Project = {
   featured: boolean;
   /** Where the thing itself can be had, when it is public. Drawn under the highlights. */
   link?: { label: string; href: string };
+  /** A second, quieter link to a page of this site, for when the thing is not open to everyone. Drawn after the first. */
+  ask?: { label: string; href: string };
   /** A line of small print beside the link. */
   note?: string;
   /** A short recording of the thing at work, drawn beside the highlights. Nothing of it is fetched until it is played. */
@@ -196,24 +198,30 @@ export const PROJECTS: Project[] = [
   {
     slug: "tempo-workforce",
     name: "Tempo Workforce",
-    type: "Product · Internal tools",
-    year: "2025",
+    type: "Product · Workforce",
+    year: "2026",
     tagline: "Workforce management without the legacy baggage.",
     role: "Design + build (solo)",
     cover: ["#111114", "#C2E70E"],
-    stack: ["React", "PostgreSQL", "Design tokens"],
+    stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Stripe"],
     summary:
-      "A workforce and time-management app built to replace ageing tools like Astrow, on a production-grade Postgres schema.",
+      "A web app that runs the rota, clocking, leave and timesheets for a warehouse, depot or factory. Built to replace ageing tools such as Astrow, and it installs on a phone from the browser.",
     overview:
-      "Legacy workforce software is where good UX goes to die. Tempo is a from-scratch take — the same core job, rebuilt on a clean data model and a proper design-token system.",
+      "Small warehouses and depots run their people on software from another decade, or on a spreadsheet and a wall chart. Tempo does that job on one screen: who is on shift, who has arrived, who is off, and what the week's hours come to. Managers plan at a desk. Everyone else uses a phone, or the shared screen by the door.",
     challenge:
-      "Replacing a tool people already resent means the new thing has to be obviously better on day one, on top of data that has to be exactly right.",
+      "Hours become pay, so the data has to be exactly right, and nobody may see what is not theirs. The rules sit in the database, not in the screens: each person reads only what their role and their site allow, a week signed off for payroll is locked, and a change to a pay rate or a role is recorded with who made it.",
     highlights: [
-      "Production-grade PostgreSQL schema underneath",
-      "Light/dark theming via EightShapes token methodology",
-      "Designed as a direct, friendlier replacement for legacy tools",
+      "A weekly rota with saved templates, a minimum on shift for each department, and open shifts people can claim",
+      "Clocking in at a shared kiosk with a PIN, or from a phone within a set distance of the site",
+      "Leave counted in working days from the rota, with balances, carry-over and a view of the whole year",
+      "Timesheets signed off week by week, then a payroll export in the Sage, Xero and BrightPay layouts",
+      "Several sites under one login, each with its own people, shift times and backups",
+      "Installs from the browser and sends push notifications, with no app store in between",
     ],
     featured: false,
+    link: { label: "Open Tempo Workforce", href: "https://tempo.macrostudio.dev" },
+    ask: { label: "Ask for an invitation", href: "/contact" },
+    note: "In testing ahead of launch, so a new site needs an invitation code. A web app that installs from the browser: choose Install, or on an iPhone Share, then Add to Home Screen.",
   },
 ];
 
