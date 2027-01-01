@@ -47,7 +47,10 @@ export const PROJECTS: Project[] = [
       "A home-screen widget in Kotlin, kept fresh by a background job the user turns on",
     ],
     featured: true,
-    link: { label: "Get the Android beta", href: "https://deploygoat.dev/beta" },
+    link: {
+      label: "Get the Android beta",
+      href: "https://deploygoat.dev/beta",
+    },
     note: "DeployGoat is an independent app. It is not affiliated with Vercel or Supabase.",
     clip: {
       src: "/work/deploygoat.mp4",
@@ -65,7 +68,14 @@ export const PROJECTS: Project[] = [
     tagline: "Push to deploy, on a server you own.",
     role: "Design + build (solo)",
     cover: ["#111114", "#C2E70E"],
-    stack: ["TypeScript", "Node.js", "React", "PostgreSQL", "Docker", "Traefik"],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "PostgreSQL",
+      "Docker",
+      "Traefik",
+    ],
     summary:
       "A self-hosted platform that deploys web apps and runs their backends, behind one dashboard and one API. The deploy half runs today, on one server.",
     overview:
@@ -219,8 +229,11 @@ export const PROJECTS: Project[] = [
       "Installs from the browser and sends push notifications, with no app store in between",
     ],
     featured: false,
-    link: { label: "Open Tempo Workforce", href: "https://tempo.macrostudio.dev" },
-    ask: { label: "Ask for an invitation", href: "/contact" },
+    link: {
+      label: "Open Tempo Workforce",
+      href: "https://tempo.macrostudio.dev",
+    },
+    ask: { label: "Ask for an invitation", href: "/contact?invite=tempo" },
     note: "In testing ahead of launch, so a new site needs an invitation code. A web app that installs from the browser: choose Install, or on an iPhone Share, then Add to Home Screen.",
   },
 ];

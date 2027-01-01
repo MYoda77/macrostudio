@@ -11,7 +11,13 @@ const BINARY = Array(80)
   .fill("01001101 01010011 00101110 01100100 01100101 01110110 ")
   .join("");
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ invite?: string }>;
+}) {
+  const tempoInvite = (await searchParams).invite === "tempo";
+
   return (
     <div className="page">
       <section className="contact-sec sec" style={{ minHeight: "72vh" }}>
@@ -32,7 +38,7 @@ export default function ContactPage() {
             suits. We answer everything within a couple of working days.
           </p>
 
-          <ContactPanel />
+          <ContactPanel tempoInvite={tempoInvite} />
 
           <div className="contact-alt">
             <div>

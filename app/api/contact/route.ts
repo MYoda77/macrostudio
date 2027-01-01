@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     email?: string;
     detail?: string;
     company?: string;
+    invite?: string;
   };
   try {
     body = await req.json();
@@ -87,9 +88,22 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Tempo's own sign-up page links to plain /contact, so the wording counts too.
+  const wantsTempo =
+    body.invite === "tempo" ||
+    (/\btempo\b/i.test(detail) && /\binvit/i.test(detail));
+
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const mail = enquiryEmail({ name, email, detail, receivedAt: new Date() });
+    const mail = enquiryEmail({
+      name,
+      email,
+      detail,
+      receivedAt: new Date(),
+      tempoInvite: wantsTempo
+        ? { code: process.env.TEMPO_INVITE_CODE?.trim() }
+        : undefined,
+    });
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,

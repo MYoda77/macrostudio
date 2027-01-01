@@ -11,8 +11,12 @@ import ContactForm from "./ContactForm";
 
 type Mode = "book" | "message";
 
-export default function ContactPanel() {
-  const [mode, setMode] = useState<Mode>("book");
+export default function ContactPanel({
+  tempoInvite = false,
+}: {
+  tempoInvite?: boolean;
+}) {
+  const [mode, setMode] = useState<Mode>(tempoInvite ? "message" : "book");
 
   return (
     <div className="contact-panel">
@@ -33,7 +37,11 @@ export default function ContactPanel() {
         </button>
       </div>
 
-      {mode === "book" ? <BookCall theme="dark" /> : <ContactForm />}
+      {mode === "book" ? (
+        <BookCall theme="dark" />
+      ) : (
+        <ContactForm tempoInvite={tempoInvite} />
+      )}
     </div>
   );
 }

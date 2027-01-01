@@ -4,8 +4,19 @@ import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export default function ContactForm() {
-  const [f, setF] = useState({ name: "", email: "", detail: "", company: "" });
+export default function ContactForm({
+  tempoInvite = false,
+}: {
+  tempoInvite?: boolean;
+}) {
+  const [f, setF] = useState({
+    name: "",
+    email: "",
+    detail: tempoInvite
+      ? "I'd like an invitation code to try Tempo Workforce."
+      : "",
+    company: "",
+  });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -28,7 +39,10 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(f),
+        body: JSON.stringify({
+          ...f,
+          invite: tempoInvite ? "tempo" : undefined,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -81,7 +95,9 @@ export default function ContactForm() {
         />
       </div>
       <div className="field full">
-        <label htmlFor="d">What are you building?</label>
+        <label htmlFor="d">
+          {tempoInvite ? "Your message" : "What are you building?"}
+        </label>
         <textarea
           id="d"
           value={f.detail}

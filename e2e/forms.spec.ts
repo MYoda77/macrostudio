@@ -60,6 +60,15 @@ test.describe("contact form", () => {
   });
 });
 
+test("asking for a Tempo invitation opens a prefilled message", async ({
+  page,
+}) => {
+  await page.goto("/work/tempo-workforce");
+  await page.getByRole("link", { name: "Ask for an invitation" }).click();
+
+  await expect(page.getByLabel("Your message")).toHaveValue(/invitation code/);
+});
+
 test.describe("newsletter form", () => {
   test("the honeypot field is present but visually hidden", async ({
     page,
