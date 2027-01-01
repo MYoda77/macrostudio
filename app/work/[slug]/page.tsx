@@ -34,10 +34,21 @@ export default async function ProjectPage({
   const out = (p.link || p.ask || p.note) && (
     <div
       className="reveal"
-      style={{ marginTop: 36, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px" }}
+      style={{
+        marginTop: 36,
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "14px 24px",
+      }}
     >
       {p.link && (
-        <a className="btn-solid" href={p.link.href} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn-solid"
+          href={p.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {p.link.label} ↗
         </a>
       )}
@@ -46,7 +57,17 @@ export default async function ProjectPage({
           {p.ask.label} →
         </Link>
       )}
-      {p.note && <p style={{ color: "var(--muted)", fontSize: ".88rem", maxWidth: "52ch" }}>{p.note}</p>}
+      {p.note && (
+        <p
+          style={{
+            color: "var(--muted)",
+            fontSize: ".88rem",
+            maxWidth: "52ch",
+          }}
+        >
+          {p.note}
+        </p>
+      )}
     </div>
   );
 
@@ -60,12 +81,6 @@ export default async function ProjectPage({
           <Eyebrow blue>{p.type}</Eyebrow>
           <h1>{p.name}</h1>
           <p className="tl">{p.tagline}</p>
-
-          <div className="proj-cover">
-            {p.cover.map((c, i) => (
-              <i key={i} style={{ background: c }} />
-            ))}
-          </div>
 
           <div className="proj-meta reveal">
             <div>
@@ -101,7 +116,14 @@ export default async function ProjectPage({
             <h3>What went into it</h3>
             {p.clip ? (
               // The highlights and the clip side by side; under about 800 pixels the clip goes below.
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "36px 56px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "flex-start",
+                  gap: "36px 56px",
+                }}
+              >
                 <div style={{ flex: "1 1 420px", minWidth: 0 }}>
                   <ul>
                     {p.highlights.map((h, i) => (
@@ -110,7 +132,13 @@ export default async function ProjectPage({
                   </ul>
                   {out}
                 </div>
-                <figure style={{ margin: 0, flex: "0 0 auto", width: "min(100%, 264px)" }}>
+                <figure
+                  style={{
+                    margin: 0,
+                    flex: "0 0 auto",
+                    width: "min(100%, 264px)",
+                  }}
+                >
                   <video
                     controls
                     muted
@@ -130,7 +158,14 @@ export default async function ProjectPage({
                   >
                     <source src={p.clip.src} type="video/mp4" />
                   </video>
-                  <figcaption style={{ marginTop: 10, fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--muted)" }}>
+                  <figcaption
+                    style={{
+                      marginTop: 10,
+                      fontFamily: "var(--mono)",
+                      fontSize: ".72rem",
+                      color: "var(--muted)",
+                    }}
+                  >
                     {p.clip.caption}
                   </figcaption>
                 </figure>

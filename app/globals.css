@@ -857,22 +857,13 @@ button {
   color: var(--muted);
   max-width: 40ch;
 }
-.proj-cover {
-  height: 200px;
-  margin: 36px 0;
-  display: flex;
-  border: 1.6px solid var(--ink);
-}
-.proj-cover i {
-  flex: 1;
-}
 .proj-meta {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  margin-bottom: 48px;
+  margin: 36px 0 48px;
 }
 .proj-meta div {
   background: var(--paper);
